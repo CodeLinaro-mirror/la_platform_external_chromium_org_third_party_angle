@@ -23,6 +23,7 @@ GYP_COPIED_SOURCE_ORIGIN_DIRS :=
 
 LOCAL_SRC_FILES := \
 	third_party/angle/src/common/RefCountObject.cpp \
+	third_party/angle/src/common/angleutils.cpp \
 	third_party/angle/src/common/blocklayout.cpp \
 	third_party/angle/src/common/debug.cpp \
 	third_party/angle/src/common/event_tracer.cpp \
