@@ -57,9 +57,9 @@ class TextureStorage11 : public TextureStorage
     void invalidateSwizzleCacheLevel(int mipLevel);
     void invalidateSwizzleCache();
 
-    bool updateSubresourceLevel(ID3D11Resource *texture, unsigned int sourceSubresource, int level,
-                                int layerTarget, GLint xoffset, GLint yoffset, GLint zoffset,
-                                GLsizei width, GLsizei height, GLsizei depth);
+    gl::Error updateSubresourceLevel(ID3D11Resource *texture, unsigned int sourceSubresource, int level,
+                                     int layerTarget, GLint xoffset, GLint yoffset, GLint zoffset,
+                                     GLsizei width, GLsizei height, GLsizei depth);
 
     bool copySubresourceLevel(ID3D11Resource* dstTexture, unsigned int dstSubresource, int level,
                               int layerTarget, GLint xoffset, GLint yoffset, GLint zoffset,
@@ -69,6 +69,8 @@ class TextureStorage11 : public TextureStorage
     virtual void disassociateImage(int level, int layerTarget, Image11* expectedImage) = 0;
     virtual bool isAssociatedImageValid(int level, int layerTarget, Image11* expectedImage) = 0;
     virtual void releaseAssociatedImage(int level, int layerTarget, Image11* incomingImage) = 0;
+
+    virtual gl::Error copyToStorage(TextureStorage *destStorage);
 
   protected:
     TextureStorage11(Renderer *renderer, UINT bindFlags);

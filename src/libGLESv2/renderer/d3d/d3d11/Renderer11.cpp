@@ -1880,62 +1880,6 @@ int Renderer11::getMaxSwapInterval() const
     return 4;
 }
 
-gl::Error Renderer11::copyToRenderTarget2D(TextureStorage *dest, TextureStorage *source)
-{
-    ASSERT(source && dest);
-
-    TextureStorage11_2D *source11 = TextureStorage11_2D::makeTextureStorage11_2D(source);
-    TextureStorage11_2D *dest11 = TextureStorage11_2D::makeTextureStorage11_2D(dest);
-
-    mDeviceContext->CopyResource(dest11->getResource(), source11->getResource());
-
-    dest11->invalidateSwizzleCache();
-
-    return gl::Error(GL_NO_ERROR);
-}
-
-gl::Error Renderer11::copyToRenderTargetCube(TextureStorage *dest, TextureStorage *source)
-{
-    ASSERT(source && dest);
-
-    TextureStorage11_Cube *source11 = TextureStorage11_Cube::makeTextureStorage11_Cube(source);
-    TextureStorage11_Cube *dest11 = TextureStorage11_Cube::makeTextureStorage11_Cube(dest);
-
-    mDeviceContext->CopyResource(dest11->getResource(), source11->getResource());
-
-    dest11->invalidateSwizzleCache();
-
-    return gl::Error(GL_NO_ERROR);
-}
-
-gl::Error Renderer11::copyToRenderTarget3D(TextureStorage *dest, TextureStorage *source)
-{
-    ASSERT(source && dest);
-
-    TextureStorage11_3D *source11 = TextureStorage11_3D::makeTextureStorage11_3D(source);
-    TextureStorage11_3D *dest11 = TextureStorage11_3D::makeTextureStorage11_3D(dest);
-
-    mDeviceContext->CopyResource(dest11->getResource(), source11->getResource());
-
-    dest11->invalidateSwizzleCache();
-
-    return gl::Error(GL_NO_ERROR);
-}
-
-gl::Error Renderer11::copyToRenderTarget2DArray(TextureStorage *dest, TextureStorage *source)
-{
-    ASSERT(source && dest);
-
-    TextureStorage11_2DArray *source11 = TextureStorage11_2DArray::makeTextureStorage11_2DArray(source);
-    TextureStorage11_2DArray *dest11 = TextureStorage11_2DArray::makeTextureStorage11_2DArray(dest);
-
-    mDeviceContext->CopyResource(dest11->getResource(), source11->getResource());
-
-    dest11->invalidateSwizzleCache();
-
-    return gl::Error(GL_NO_ERROR);
-}
-
 gl::Error Renderer11::copyImage2D(gl::Framebuffer *framebuffer, const gl::Rectangle &sourceRect, GLenum destFormat,
                                   GLint xoffset, GLint yoffset, TextureStorage *storage, GLint level)
 {
@@ -2476,8 +2420,8 @@ bool Renderer11::supportsFastCopyBufferToTexture(GLenum internalFormat) const
     return true;
 }
 
-bool Renderer11::fastCopyBufferToTexture(const gl::PixelUnpackState &unpack, unsigned int offset, RenderTarget *destRenderTarget,
-                                         GLenum destinationFormat, GLenum sourcePixelsType, const gl::Box &destArea)
+gl::Error Renderer11::fastCopyBufferToTexture(const gl::PixelUnpackState &unpack, unsigned int offset, RenderTarget *destRenderTarget,
+                                              GLenum destinationFormat, GLenum sourcePixelsType, const gl::Box &destArea)
 {
     ASSERT(supportsFastCopyBufferToTexture(destinationFormat));
     return mPixelTransfer->copyBufferToTexture(unpack, offset, destRenderTarget, destinationFormat, sourcePixelsType, destArea);
@@ -3154,6 +3098,11 @@ GLenum Renderer11::getVertexComponentType(const gl::VertexFormat &vertexFormat) 
 void Renderer11::generateCaps(gl::Caps *outCaps, gl::TextureCapsMap *outTextureCaps, gl::Extensions *outExtensions) const
 {
     d3d11_gl::GenerateCaps(mDevice, outCaps, outTextureCaps, outExtensions);
+}
+
+Workarounds Renderer11::generateWorkarounds() const
+{
+    return d3d11::GenerateWorkarounds();
 }
 
 }
