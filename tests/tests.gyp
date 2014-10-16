@@ -172,7 +172,6 @@
                     [
                         '../src/angle.gyp:libGLESv2',
                         '../src/angle.gyp:libEGL',
-                        'gtest',
                         '../util/util.gyp:angle_util',
                     ],
                     'include_dirs':
@@ -191,6 +190,8 @@
                         'perf_tests/SimpleBenchmarks.cpp',
                         'perf_tests/TexSubImage.cpp',
                         'perf_tests/TexSubImage.h',
+                        'perf_tests/third_party/perf/perf_test.cc',
+                        'perf_tests/third_party/perf/perf_test.h',
                     ],
                 },
 
