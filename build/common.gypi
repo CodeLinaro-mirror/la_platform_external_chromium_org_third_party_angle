@@ -108,21 +108,22 @@
                     {
                         'Optimization': '0',    # /Od
                         'BasicRuntimeChecks': '3',
-                        'RuntimeLibrary': '1',    # /MTd (debug static)
-                        'conditions':
-                        [
-                            # winrt compilation requires that this library is
-                            # uses dynamic linked runtime
-                            ['angle_build_winrt==1',
-                            {
-                                'RuntimeLibrary': '3',    # /MDd (debug dynamic)
-                            }],
-                        ],
+                        'RuntimeLibrary': '3',    # /MTd (debug DLL)
                     },
                     'VCLinkerTool':
                     {
                         'GenerateDebugInformation': 'true',
                         'LinkIncremental': '2',
+                        'conditions':
+                        [
+                            ['angle_build_winrt==1',
+                            {
+                                'AdditionalDependencies':
+                                [
+                                    'dxgi.lib',
+                                ]
+                            }],
+                        ],
                     },
                 },
                 'xcode_settings':
@@ -144,16 +145,7 @@
                     'VCCLCompilerTool':
                     {
                         'Optimization': '2',    # /Os
-                        'RuntimeLibrary': '0',    # /MT (static)
-                        'conditions':
-                        [
-                            # winrt compilation requires that this library is
-                            # uses dynamic linked runtime
-                            ['angle_build_winrt==1',
-                            {
-                                'RuntimeLibrary': '2',    # /MDd (debug dynamic)
-                            }],
-                        ],
+                        'RuntimeLibrary': '2',    # /MT (DLL)
                     },
                     'VCLinkerTool':
                     {
@@ -171,19 +163,11 @@
                 {
                     'VCLinkerTool':
                     {
-                        'TargetMachine': '1',
-                        'AdditionalLibraryDirectories':
-                        [
-                            '<(windows_sdk_path)/Lib/win8/um/x86',
-                        ],
+                        'TargetMachine': '1', # x86
                     },
                     'VCLibrarianTool':
                     {
-                        'TargetMachine': '1',
-                        'AdditionalLibraryDirectories':
-                        [
-                            '<(windows_sdk_path)/Lib/win8/um/x86',
-                        ],
+                        'TargetMachine': '1', # x86
                     },
                 },
             }, # x86_Base
@@ -197,44 +181,13 @@
                     'VCLinkerTool':
                     {
                         'TargetMachine': '17', # x86 - 64
-                        'AdditionalLibraryDirectories':
-                        [
-                            '<(windows_sdk_path)/Lib/win8/um/x64',
-                        ],
                     },
                     'VCLibrarianTool':
                     {
-                        'AdditionalLibraryDirectories':
-                        [
-                            '<(windows_sdk_path)/Lib/win8/um/x64',
-                        ],
+                        'TargetMachine': '17', # x86 - 64
                     },
                 },
             },    # x64_Base
-
-            'arm_Base':
-            {
-                'abstract': 1,
-                'msvs_configuration_platform': 'ARM',
-                'msvs_settings':
-                {
-                    'VCLinkerTool':
-                    {
-                        'TargetMachine': '3', # ARM
-                        'AdditionalLibraryDirectories':
-                        [
-                            '<(windows_8_1_sdk_path)/Lib/win8/um/arm',
-                        ],
-                    },
-                    'VCLibrarianTool':
-                    {
-                        'AdditionalLibraryDirectories':
-                        [
-                            '<(windows_8_1_sdk_path)/Lib/win8/um/arm',
-                        ],
-                    },
-                },
-            }, # arm_Base
 
             # Concrete configurations
             'Debug':
@@ -257,6 +210,25 @@
                     {
                         'inherit_from': ['Common_Base', 'x64_Base', 'Release_Base'],
                     },
+                }],
+                ['angle_build_winrt==1',
+                {
+                    'arm_Base':
+                    {
+                        'abstract': 1,
+                        'msvs_configuration_platform': 'ARM',
+                        'msvs_settings':
+                        {
+                            'VCLinkerTool':
+                            {
+                                'TargetMachine': '3', # ARM
+                            },
+                            'VCLibrarianTool':
+                            {
+                                'TargetMachine': '3', # ARM
+                            },
+                        },
+                    }, # arm_Base
                 }],
                 ['angle_build_winrt==1 and angle_build_winphone==0',
                 {
